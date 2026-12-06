@@ -1,0 +1,15 @@
+{
+  "schema": "apf.publication_status.v1",
+  "updated": "2026-12-06",
+  "published_paper": {
+    "paper": 5,
+    "title": "APF Paper 5 \u2014 Quantum Structure from Finite Enforceability",
+    "version": "2.29",
+    "version_doi": "10.5281/zenodo.22819559",
+    "url": "https://admissibilityphysics.com/papers/paper-5/"
+  },
+  "public_catalog": "https://admissibilityphysics.com/corpus.json",
+  "bundled_source_commit": "1ae64d644baf8a99859d10b04fe4235140f84343",
+  "companion_snapshot_status": "historical; publication currency is not code currency",
+  "evidence_scope": "Read published assumptions and exact code before using a claim. Graphs are visualizations, not check execution."
+}
