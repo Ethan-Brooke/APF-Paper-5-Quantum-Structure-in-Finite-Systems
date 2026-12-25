@@ -1,9 +1,17 @@
 # Quantum Structure from Finite Enforceability
 
-> **Published editions and repository scope — reviewed 2026-12-06.** This repository contains companion materials for APF Paper 5. For the published text, exact-edition citations, and links to its supplements, start with [the Reading Room entry](https://admissibilityphysics.com/papers/paper-5/). The catalog currently lists main-paper version **2.29**, [DOI 10.5281/zenodo.22819559](https://doi.org/10.5281/zenodo.22819559).
+> **Published editions and repository scope — reviewed 2026-12-24.** This repository contains companion materials for APF Paper 5. For the published text, exact-edition citations, and links to its supplements, start with [the Reading Room entry](https://admissibilityphysics.com/papers/paper-5/). The catalog currently lists main-paper version **2.29**, [DOI 10.5281/zenodo.22819559](https://doi.org/10.5281/zenodo.22819559).
 >
-> For the wider corpus, use the [reading guide](https://admissibilityphysics.com/start-here.html), [topic routes](https://admissibilityphysics.com/topics.html), and [complete Reading Room](https://admissibilityphysics.com/reading-room.html). Repository contents and bundled AI context may describe an earlier snapshot; do not infer their currency from the paper DOI. Executable checks report computations, and their results must be interpreted at their stated scope.
+> For the wider corpus, use the [reading guide](https://admissibilityphysics.com/start-here.html), [topic routes](https://admissibilityphysics.com/topics.html), and [complete Reading Room](https://admissibilityphysics.com/reading-room.html). Bundled manuscripts, code and historical notes may predate this edition. Executable checks report computations, and their results must be interpreted at their stated scope.
 
+
+## How does a record count become an inner product?
+
+Compare the records shared by a preparation and a test. The Lean proof follows this comparison through complex inner products, states, measurements and the trace rule.
+
+[The Quantum Chain V1.9](https://github.com/Ethan-Brooke/The-Quantum-Chain) verifies the reconstruction in Lean 4 for one system drawn in Spencer-Brown’s calculus. The trace rule gives each answer’s share of the recording cost. Its interpretation as a probability remains open.
+
+[Animated walkthrough](https://admissibilityphysics.com/) · [Try the record experiment](https://admissibilityphysics.com/#record-test) · [What V1.9 proves](https://admissibilityphysics.com/quantum-chain/#proof) · [How to cite this work](ai_context/CITING.md)
 
 [AI reading entry point](START_HERE.md) · [Preserved previous README](history/github-refresh-2026-12-06/README.md)
 
