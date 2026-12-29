@@ -1,0 +1,483 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.08in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,array,longtable,enumitem,caption,needspace,placeins,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathreplacing,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\captionsetup{font=small,labelfont=bf,labelsep=period,margin=14pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\widowpenalty10000\clubpenalty10000\emergencystretch=1.4em
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newcommand{\e}{\varepsilon}\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\rec}{\operatorname{rec}}
+\setlength{\textfloatsep}{12pt plus 3pt minus 4pt}\setlength{\floatsep}{10pt plus 3pt minus 3pt}\setlength{\intextsep}{10pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.7}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.82}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyhead[R]{\small E.~S.~Brooke}\fancyfoot[C]{\thepage}
+
+\usepackage[hidelinks,pdftitle={Quantum Structure in Finite Systems},pdfsubject={APF Paper 5},pdfauthor={Ethan S. Brooke}]{hyperref}
+\theoremstyle{plain}\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}\newtheorem{example}{Example}\newtheorem{condition}{Condition}
+\newcommand{\C}{\mathbb C}\newcommand{\A}{\mathcal A}\newcommand{\tr}{\operatorname{tr}}\newcommand{\re}{\operatorname{Re}}\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\1}{\mathbf 1}
+\fancyhead[L]{\small\itshape APF Paper 5: Quantum Structure in Finite Systems}
+\title{\textbf{Quantum Structure in Finite Systems}\\[0.5em]\normalsize Paper~5 of the Admissibility Physics Framework}
+\author{Ethan S.~Brooke\thanks{Electronic address: brooke.ethan@gmail.com. ORCID: \href{https://orcid.org/0009-0001-2261-4682}{0009-0001-2261-4682}. A Technical Supplement with the complete statements and proofs accompanies this paper. Earlier versions were published under the title \emph{Quantum Structure from Finite Enforceability}. \copyright\ 2026 Ethan S.\ Brooke. Licensed under CC BY~4.0.}}
+\date{\small Version 3.0, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+Quantum mechanics describes a system by complex vectors, operators and traces. We ask which properties of a finite system, stated in terms of comparisons, operations and answers, are sufficient for this description, and which part of it each property supplies. Four conditions concern the comparison of preparations. It is a real number that is symmetric and positive. Finitely many preparations determine it. Every operation has an adjoint. One operator commutes with all others and has the square $-\1$. These conditions characterize the algebras of complex matrices that contain $i$ and with each matrix its conjugate transpose, classical systems among them. A fifth condition makes every effect of the algebra an available answer. A sixth leads to the tensor product for two systems if one of them is a full matrix system, and for a full system a seventh gives the completely positive maps.
+
+Chances are not determined by these conditions. We give two sets of assumptions for them. If chances are additive, a density matrix gives them. If they depend on the amplitudes alone, if the names of the answers do not matter, and if a further question about one answer does not change how often any answer occurs, they are the squares of the amplitudes. The last assumption is needed only for questions that are as large as the one considered, or for three answers if it is smaller. Neither continuity nor equal chances for equal amplitudes are assumed.
+
+A system of pairs of bits, constructed in Paper~50 of this series, satisfies the first four conditions exactly and realizes answers, pairs and transformations with errors that are bounded. All numbered results have been verified in the proof assistant Lean. The conditions are not derived, and nothing is said about which answer occurs in a single trial.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Quantum mechanics is usually introduced by postulates. States are vectors of a complex space, measured quantities are operators, and the chance of a result is a squared magnitude or a trace. These postulates agree with experiment to a great accuracy. They are, however, remote from what is done in a laboratory. There a system is prepared, something is done to it, a question is put to it, and results are compared.
+
+We ask what has to be true of a system, in terms of such comparisons, operations and answers, for the formalism of quantum mechanics to describe it. The aim is not to replace the formalism. It is to find out which part of it rests on which property. If the complex numbers, the operators, the tensor product and the rule for chances can each be traced to a condition of its own, each can be examined and tested separately.
+
+\paragraph{Finite systems.} We restrict the question to systems for which finitely many preparations determine all comparisons. For these the answer can be given with elementary means. Paper~1 of this series gives a reason to consider them \cite{P1}. It shows that a given set of two-valued records, held on a finite budget, distinguishes only finitely many conditions of a system. The budget is not used in any proof below. Finiteness alone does not lead to quantum mechanics. Most of the work is done by the other conditions.
+
+\paragraph{Conditions.} Table~\ref{tab:cond} contains them in words, together with a system for each that violates it. The precise statements are given in the sections indicated. They are conditions on a system. We do not claim that every system in nature satisfies them, and we do not derive them.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{3.15in}>{\raggedright\arraybackslash}p{2.35in}@{}}
+\toprule
+& Condition & A system that violates it\\\midrule
+1 & \emph{Comparison.} How alike two preparations are is a real number, symmetric, positive and linear in formal sums (Sec.~\ref{sec:compare}) & a cost that adds fourth powers\\\addlinespace[2pt]
+2 & \emph{Finiteness.} Finitely many preparations determine all others (Sec.~\ref{sec:compare}) & infinitely many places\\\addlinespace[2pt]
+3 & \emph{Adjoint.} Every operation has an adjoint with respect to the comparison (Sec.~\ref{sec:compare}) & a turn that stretches one direction and shrinks another\\\addlinespace[2pt]
+4 & \emph{Quarter turn.} One operator commutes with all others and has the square $-\1$ (Sec.~\ref{sec:turn}) & all real matrices\\\addlinespace[2pt]
+5 & \emph{Answers.} With every answer its negation is available, two answers whose sum does not exceed the sure answer can be answers to one question, and there are enough answers (Sec.~\ref{sec:answers}) & a detector of limited contrast\\\addlinespace[2pt]
+6 & \emph{Pairs.} The operations of two systems commute, share the quarter turn, and generate those of the pair (Sec.~\ref{sec:pair}) & real matrices, combined by the real tensor product\\\addlinespace[2pt]
+7 & \emph{Copies.} An operation gives no negative chance if an untouched copy stands beside the system (Sec.~\ref{sec:copy}) & transposition\\
+\bottomrule
+\end{tabular}
+\caption{The conditions. Chances are treated separately in Sec.~\ref{sec:chance}, under assumptions of their own.}\label{tab:cond}
+\end{table}
+
+\paragraph{Results.} Conditions~\ref{c1}--\ref{c4} characterize the algebras of complex matrices that contain $i\1$ and with each matrix its conjugate transpose (Theorems~\ref{T1}--\ref{T3}). Under Condition~\ref{c5} every effect of such an algebra is an available answer (Theorem~\ref{T4}). Chances need further assumptions. Theorem~\ref{T5} starts from additive chances and leads to a density matrix. Theorem~\ref{T6} starts from what happens if an answer is divided and leads to the squares of the amplitudes. Condition~\ref{c6} gives the tensor product if one of two systems is a full matrix system (Theorem~\ref{T7}), and Condition~\ref{c7} gives the completely positive maps of a full system (Theorem~\ref{T8}). A finite deterministic model provides an example (Theorem~\ref{T9}).
+
+\paragraph{Place in the series.} Paper~1 concerns records: what it takes to keep a distinction, and why a change that leaves a record cannot be undone. The present paper concerns what can be compared, done and asked, and states general conditions. Paper~50 \cite{P50} proceeds in the opposite direction. It constructs one particular system from bits and records and shows which part of quantum mechanics this system contains. In the terms of the present paper it is an example, in which nothing about vectors, complex numbers or matrices is assumed at the beginning. Paper~13 \cite{P13} collects the assumptions of Paper~1 on records and those of the present paper in one list and shows that none follows from the others of its group.
+
+\paragraph{Earlier work.} That finite-dimensional quantum theory follows from a few principles is known from several sets of axioms, among them those of Hardy \cite{Hardy}, of Chiribella, D'Ariano and Perinotti \cite{CDP}, and of Masanes and M\"uller \cite{MM}. Clifton, Bub and Halvorson began with C*-algebras \cite{CBH}. These works start from the probabilities of outcomes or from an algebra over the complex numbers. We start from a real comparison of preparations and a real algebra of operations, and chances enter only later, with assumptions of their own. We do not claim that our conditions are weaker. That a real space with an operator of square $-\1$ can take the place of a complex one goes back to Stueckelberg \cite{Stueckelberg}. Moretti and Oppio derived such an operator from Poincar\'e symmetry \cite{Moretti}. Here it is postulated. Closest in its conclusion is the work of Barnum and Wilce \cite{BarnumWilce}, in which the complex numbers are a result. Theorem~\ref{T5} belongs to the theorems of Gleason \cite{Gleason}, Busch \cite{Busch} and Caves, Fuchs, Manne and Renes \cite{Caves}, and Theorem~\ref{T8} is due to Choi \cite{Choi} and Kraus \cite{Kraus}. Theorem~\ref{T6} belongs to a line of argument that began with Deutsch \cite{Deutsch}. It is compared with other arguments in Sec.~\ref{sec:divide}.
+
+\paragraph{Organization.} The Technical Supplement \cite{S5} contains the complete statements and proofs. The theorems have the same numbers there, with the prefix S. Its propositions are denoted by letters, and we cite them in this way.
+
+\section{Comparison}\label{sec:compare}
+
+\subsection{Preparations}
+
+Let a set of \emph{preparations} of a system be given. We suppose that two of them can be compared, and that the result is a real number.
+
+An example shows what is meant (Fig.~\ref{fig:beam}). Let a beam of light be divided into two equal parts. Let one part be prepared as $x$ and the other as $y$, by means of filters, wave plates and mirrors, and let the two parts be reunited by a second beam splitter, which is adjusted so that equal parts leave through the first of its two outputs. If $x$ and $y$ are equal, all of the remaining light leaves through this output. If they are equal but opposite in phase, all of it leaves through the other. If they do not interfere, both outputs receive half of it. The difference between the two intensities, divided by the intensity of the beam before it was divided, is a real number between $-1$ and $1$ that states how alike the two preparations are. In quantum mechanics it is the real part of an inner product. We do not use this fact. The example only shows that a comparison of this kind is something that is measured, and that it is real.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>={Stealth[length=5pt]},font=\footnotesize,line width=.6pt,scale=.92]
+\draw[->] (-1.7,0)--(-.12,0); \node[above] at (-1.15,0) {beam};
+\draw[line width=1.4pt] (-.28,-.28)--(.28,.28);
+\draw[->] (.12,0)--(2.35,0); \draw (3.25,0)--(5,0); \draw (0,.12)--(0,1.7)--(1.75,1.7); \draw[->] (1.1,1.7)--(2.35,1.7); \draw (3.25,1.7)--(5,1.7);
+\draw (2.35,-.35) rectangle (3.25,.35); \node at (2.8,0) {$y$};
+\draw (2.35,1.35) rectangle (3.25,2.05); \node at (2.8,1.7) {$x$};
+\draw[line width=1.1pt] (-.22,1.48)--(.22,1.92);
+\draw[->] (5,1.7)--(5,.12); \draw[line width=1.1pt] (4.78,1.92)--(5.22,1.48);
+\draw[line width=1.4pt] (4.72,.28)--(5.28,-.28);
+\draw[->] (5.12,0)--(6.9,0); \node[right] at (6.9,0) {$\tfrac12\,(1+s)$ of the light};
+\draw[->] (5,-.12)--(5,-1.15); \node[right] at (5.05,-.95) {$\tfrac12\,(1-s)$ of the light};
+\node[above] at (2.8,2.05) {preparation}; \node[below] at (2.8,-.35) {preparation};
+\end{tikzpicture}
+\caption{A comparison that is measured. A beam is divided, its parts are prepared as $x$ and as $y$ and are reunited. If no light is lost in the preparations, the outputs receive the shares $\frac12(1+s)$ and $\frac12(1-s)$ of the light, where $s=s(x,y)$ is the comparison of the two preparations. The thick lines divide and reunite the beam, and the thin ones are mirrors.}\label{fig:beam}
+\end{figure}
+
+We calculate with \emph{formal sums} $\sum_kc_kx_k$ of preparations with real coefficients. They form a real vector space $W$. A formal sum is a means of calculation. In the model of Sec.~\ref{sec:strips} a sum with whole-number coefficients is a list of preparations, with a sign for each.
+
+\begin{condition}[comparison]\label{c1}
+To every two preparations $x,y$ a real number $s(x,y)$ is assigned, the \emph{comparison}, with $s(x,y)=s(y,x)$. It is extended to $W$ by linearity in each argument, and $s(w,w)\ge0$ for every $w\in W$.
+\end{condition}
+\begin{condition}[finiteness]\label{c2}
+There are finitely many preparations $x_1,\dots,x_d$ such that for every $w\in W$ there is a combination $v$ of them with $s(w,y)=s(v,y)$ for all $y\in W$.
+\end{condition}
+
+That $s(w,w)$ is not negative is required for formal sums, and not only for single preparations. This is a restriction. A positive number that is assigned to every $w$ need not come from a comparison. If the cost of $w=(w_1,w_2)$ is $w_1^4+w_2^4$, for example, no comparison $s$ has $s(w,w)$ equal to it (Example~S1).
+
+Two formal sums may have the same comparison with everything. No comparison then distinguishes them, and we count them as one. This is the rule of Paper~1 that conditions which no test distinguishes are one state. If the elements of $W$ are identified in this way, a real vector space $V$ results, and on $V$ the comparison is an inner product, which we write $\ip xy$ (Proposition~A). By Condition~\ref{c2} $V$ has finite dimension. The inner product of the theory is thus nothing but the comparison itself.
+
+\subsection{Operations}
+
+An \emph{operation} takes preparations to preparations and is extended to formal sums by linearity. The operations can be carried out one after the other. With their products and with sums that have real coefficients they generate a real algebra $\A$. Its members are called \emph{operators}. An operator is in general a combination of operations, and it need not be possible to carry it out.
+
+\begin{condition}[adjoint]\label{c3}
+For every $a\in\A$ there is an $a^\dagger\in\A$ with $s(ax,y)=s(x,a^\dagger y)$ for all $x,y\in W$.
+\end{condition}
+
+The condition states that whatever an operation does to the first of two preparations can be accounted for, as far as comparisons show, by acting on the second instead. The adjoint has to belong to the algebra. It is not required that it can be carried out, and it is in general not an inverse. If an operation preserves all comparisons and can be undone, its adjoint is the operation that undoes it. A projection is its own adjoint and cannot be undone.
+
+From here on, a \emph{finite system} is a pair $(V,\A)$, where $V$ is a real vector space of finite dimension with an inner product, and $\A$ is a real algebra of linear operators on $V$ that contains $\1$ and with each operator its adjoint. Everything so far is real. No complex number has been introduced.
+
+\section{The quarter turn}\label{sec:turn}
+
+\subsection{The condition and its consequences}
+
+\begin{condition}[quarter turn]\label{c4}
+There is a $J\in\A$ with $J^2=-\1$ and $Ja=aJ$ for all $a\in\A$.
+\end{condition}
+
+In words, one operator gives the same result whether it is applied before or after any other, and applied twice it inverts everything. Its powers $\1,J,-\1,-J$ form a cycle of four. For light, $J$ is the shift of a whole beam by a quarter of a wavelength. For everything that filters, wave plates and mirrors do to the beam, it does not matter whether this shift is made before or after. Two such shifts reverse the sign of the interference, and four restore it.
+
+One would expect that a further assumption is needed, namely that $J$ preserves the comparison. It is not needed.
+
+\begin{theorem}[the quarter turn preserves the comparison]\label{T1}
+Let $(V,\A)$ be a finite system with a quarter turn $J$. Then $J^\dagger=-J$ and $\ip{Jx}{Jy}=\ip xy$ for all $x,y\in V$.
+\end{theorem}
+\begin{proof}
+Since $J^\dagger$ belongs to $\A$, $J$ commutes with it. Let $K=J^\dagger J$. Then $K^2=(J^\dagger)^2J^2=(J^2)^\dagger J^2=\1$, and $\ip x{Kx}=\ip{Jx}{Jx}\ge0$ for every $x$. For $y=Kx-x$ we have $Ky=x-Kx=-y$, and hence $0\le\ip y{Ky}=-\ip yy$. Therefore $y=0$ and $K=\1$. Multiplication of $J^\dagger J=\1$ by $J$ from the right gives $-J^\dagger=J$.
+\end{proof}
+
+The proof uses that the adjoint of $J$ belongs to the algebra. Without this the statement is false. On $V=\R^2$ the operator $N(x_1,x_2)=(-2x_2,\frac12x_1)$ has the square $-\1$ and commutes with all combinations of $\1$ and $N$, but it stretches one direction and shrinks the other (Fig.~\ref{fig:turn}).
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{quarter_turn.pdf}
+\caption{Two operators with the square $-\1$. (a) In a finite system a quarter turn $J$ takes $x$ through $Jx$, $-x$ and $-Jx$ back to $x$, and by Theorem~\ref{T1} the comparison of each with itself is the same. (b) The adjoint of the operator $N$ does not belong to the algebra. $N$ takes $(1,0)$ to $(0,\frac12)$, and the comparison with itself falls to $\frac14$. The ellipse is only a guide to the eye.}\label{fig:turn}
+\end{figure}
+
+\begin{theorem}[complex matrices]\label{T2}
+Let $(V,\A)$ be a finite system with a quarter turn $J$. There are a number $n$, a real-linear bijection $e$ from $V$ to $\C^n$, and an injective homomorphism $a\mapsto M_a$ of real algebras from $\A$ to the complex $n\times n$ matrices such that $J$ becomes the multiplication by $i$, the comparison becomes the real part of the inner product of $\C^n$, every operator $a$ acts by its matrix, and the adjoint becomes the conjugate transpose:
+\[
+e(Jx)=i\,e(x),\qquad \ip xy=\re\,(e(x),e(y)),\qquad e(ax)=M_a\,e(x),\qquad M_{a^\dagger}=M_a^*.
+\]
+\end{theorem}
+\begin{proof}[Sketch of proof]
+Let $(\alpha+i\beta)x=\alpha x+\beta Jx$. Since $J^2=-\1$, this makes $V$ a complex vector space, and each $a\in\A$ is complex linear because it commutes with $J$. By Theorem~\ref{T1}, $(x,y)=\ip xy+i\,\ip{Jx}y$ is a complex inner product with the real part $\ip xy$. An orthonormal basis of this space gives the coordinates. See Theorem~S2 of the supplement.
+\end{proof}
+
+\begin{theorem}[converse]\label{T3}
+Let $\mathcal B$ be a set of complex $n\times n$ matrices that is closed under sums, products and real multiples, contains $\1$ and $i\1$, and contains with each matrix its conjugate transpose. Then $\C^n$ with the inner product $\re\,(x,y)$ and the algebra $\mathcal B$ is a finite system with the quarter turn $i\1$.
+\end{theorem}
+
+The correspondence is thus exact in both directions. Conditions~\ref{c1}--\ref{c4} hold for these algebras of matrices and, up to the choice of coordinates, for no others.
+
+\paragraph{Where the number $i$ enters.} It is put in by Condition~\ref{c4}, as an operation and not as a number. What the theorems add is that nothing else has to be assumed of it. If $J$ is a quarter turn, so is $-J$, and for a single system the choice between $i$ and $-i$ is a convention. For two systems it matters whether they make the same choice (Sec.~\ref{sec:pair}). Together with $J$ the algebra contains $\cos\theta\,\1+\sin\theta\,J$ for every real $\theta$, which is the multiplication by $e^{i\theta}$. The whole circle of phases is therefore contained in the algebra, although only a cycle of four has been assumed. It is not claimed that each phase can be carried out as an operation.
+
+\subsection{Sectors and classical systems}
+
+The theorems do not state that $\A$ consists of all complex matrices. By a theorem of Wedderburn \cite{Wedderburn} an algebra of this kind is, in suitable coordinates, a direct sum of full matrix algebras, each of which may act on several copies of its space. The summands are called \emph{sectors} (Fig.~\ref{fig:sectors}). A system is \emph{full} if $\A$ consists of all complex linear operators of $V$.
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{sectors.pdf}
+\caption{Operators of three systems with six rows. The entries outside the gray blocks are zero. Left: a full system. Middle: a system with three sectors. Right: a classical system. That a sector may act on several copies of its space is not shown.}\label{fig:sectors}
+\end{figure}
+
+At one extreme there is one sector. At the other all sectors have the size one, and the operators are diagonal matrices. All of them commute. Such a system is a classical one. It has one possible state for each sector, and by the results of Sec.~\ref{sec:chance} its chances are a list of numbers, one for each state, that add to one. Conditions~\ref{c1}--\ref{c4} are thus satisfied by finite classical systems as well. What distinguishes a quantum system is that some of its operations do not commute. The conditions permit this and do not require it. Whether it is so has to be found by experiment.
+
+Two familiar alternatives are excluded by Condition~\ref{c4} alone. In the algebra of all real $n\times n$ matrices only the multiples of $\1$ commute with everything, and their squares are not negative. In the quaternions many elements have the square $-1$, but none of them commutes with all others.
+
+\section{Answers}\label{sec:answers}
+
+Let a question be put to a system. An answer is described by an operator $E\in\A$ with $E^\dagger=E$, such that $\ip x{Ex}$ is the comparison of the preparation $x$ with itself after the answer has been given. It is not negative. The sure answer is described by $\1$, and the negation of $E$ by $\1-E$, which must not be negative either. An operator with these properties, $0\le E\le\1$, is called an \emph{effect}.
+
+Every effect is a candidate for an answer. Whether each of them is available in the laboratory is a separate question, and the first four conditions do not decide it. Two examples show what may be missing.
+
+\begin{example}[stay and exchange]\label{ex:swap}
+Let a system have two places, let $\sigma$ exchange them, and let the operations be the mixtures $\alpha\1+\beta\sigma$ with $\alpha,\beta\ge0$. Each is its own adjoint, and an operation followed by its adjoint is $(\alpha^2+\beta^2)\1+2\alpha\beta\,\sigma$, which has the same form. Let the available answers be those elements of this form that do not exceed $\1$. The answer $\frac12(\1+\sigma)$ is available. Its negation $\frac12(\1-\sigma)$ is an effect and is not available (Fig.~\ref{fig:cone}).
+\end{example}
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{stay_and_exchange.pdf}
+\caption{The elements $x\1+y\sigma$ of Example~\ref{ex:swap}. The positive ones satisfy $x\ge|y|$. Operations followed by their adjoints give only those with $y\ge0$. With the negation of each answer the whole region is obtained.}\label{fig:cone}
+\end{figure}
+
+\begin{example}[limited contrast]\label{ex:dull}
+Let a classical system have two places, so that an effect is a pair $(e_1,e_2)$ of numbers between $0$ and $1$, which state how often a detector responds at each place. Let the detector have limited contrast, with $|e_1-e_2|\le\frac12$ for all its answers. The sure answer $(1,1)$ is available, with each answer its negation, and with each answer every part of it. Every pair of positive numbers is a multiple of an available answer. The answer $(1,0)$, which would distinguish the places with certainty, is not available (Fig.~\ref{fig:dull}).
+\end{example}
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{limited_contrast.pdf}
+\caption{The answers of Example~\ref{ex:dull}. With each of them its negation and every part of it are available. The answer $(\frac12,0)$ is available, but it cannot be given twice in one question, since the sum $(1,0)$ is not available.}\label{fig:dull}
+\end{figure}
+
+\begin{condition}[answers]\label{c5}
+A set of effects of $\A$ is given, the \emph{available answers}.
+\begin{enumerate}[label=(\roman*)]
+\item The sure answer $\1$ is available, and with $E$ also its negation $\1-E$.
+\item With $E$ also $rE$ is available for $0\le r\le1$. The answer $E$ is then accepted only in the fraction $r$ of the cases.
+\item If $E$ and $F$ are available and $E+F\le\1$, they can be answers to one question. The answer ``$E$ or $F$'', which is $E+F$, is then available.
+\item Every $H\in\A$ with $H^\dagger=H$ is a linear combination of available answers with real coefficients.
+\end{enumerate}
+\end{condition}
+
+The system of Example~\ref{ex:swap} lacks property (i), and the detector of Example~\ref{ex:dull} lacks property (iii).
+
+\begin{theorem}[every effect is available]\label{T4}
+Under Condition~\ref{c5} the available answers are all effects of $\A$.
+\end{theorem}
+\begin{proof}
+Let $A$ be an effect. In a combination as in (iv) collect the positive and the negative coefficients. By (ii) and (iii) this gives $A=t\,(U-V)$ with available answers $U,V$ and a number $t>0$. Let $N\ge t$ be a whole number and $r=t/N$. The answers $\1-rU$ and $rV$ are available, and their sum is $\1-\frac1NA$. It does not exceed $\1$, since $A$ is positive. By (iii) it is available, and by (i) so is its negation $\frac1NA$. By (iii) this answer can be added to itself $N-1$ times, because no partial sum exceeds $A\le\1$. Hence $A$ is available.
+\end{proof}
+
+From here on Condition~\ref{c5} is assumed where chances are discussed, and an \emph{answer} is an effect.
+
+\section{Chances}\label{sec:chance}
+
+Conditions~\ref{c1}--\ref{c5} determine which answers there are. They do not say how often each of them occurs. For this, further assumptions are needed, and we give two sets. The first refers to all effects and to their sums. The second refers only to the sizes of amplitudes, and to what happens if an answer is divided. Neither is derived from the conditions.
+
+\subsection{Chances that are additive}
+
+\begin{assumption}[additive chances]\label{A1}
+For a given preparation, a number $p(E)\ge0$ is assigned to every answer $E$, with $p(\1)=1$ and $p(E+F)=p(E)+p(F)$ whenever $E$, $F$ and $E+F$ are answers.
+\end{assumption}
+
+The assumption contains two statements. The chances of the answers to one question add to one, and the chance of $E$ is the same in every question in which $E$ occurs. The second is the stronger one.
+
+\begin{theorem}[density matrix]\label{T5}
+Let the system have a quarter turn, let $\A$ be represented by complex matrices as in Theorem~\ref{T2}, and let $p$ satisfy Assumption~\ref{A1}. There is exactly one $\rho\in\A$ with $\rho^\dagger=\rho$ and
+\begin{equation}\label{eq:trace}
+p(E)=\re\,\tr(\rho E)\qquad\text{for all answers }E .
+\end{equation}
+It is positive and satisfies $\tr\rho=1$.
+\end{theorem}
+\begin{proof}[Sketch of proof]
+Since $p$ is nonnegative and additive, it does not decrease if an answer is enlarged, and $p(rE)=r\,p(E)$ holds first for rational and then for all $r$ between $0$ and $1$. Every self-adjoint $H\in\A$ can be written with answers, so that $p$ extends to a real-linear function of $H$. On the self-adjoint members of $\A$ the form $\re\,\tr(HK)$ is an inner product, and every linear function is therefore given by one of them, $\rho$. A negative eigenvalue of $\rho$ would lead to an answer with a negative chance. See Theorem~S5 of the supplement.
+\end{proof}
+
+Continuity is not assumed. It follows from the additivity, because the chances are not negative. Gleason \cite{Gleason} considered projections only, which is less, and needed at least three dimensions. For all effects the theorem is due to Busch \cite{Busch} and to Caves, Fuchs, Manne and Renes \cite{Caves}. It is stated here for every algebra of Theorem~\ref{T2} and gives $\rho$ as a member of the algebra. For a classical system $\rho$ is diagonal, and its entries are the chances of the states.
+
+The theorem does not say which $\rho$ belongs to a given preparation. This is determined if one suitable answer is sure. Let $P_v$ be the projection on the direction of a unit vector $v$. If the system is prepared so that the answer $P_v$ is certain, then $\rho=P_v$, and the chance of $E$ is $(v,Ev)$ (Proposition~B). In a full system this is the comparison of the preparation with itself after the answer.
+
+\subsection{Chances from the division of answers}\label{sec:divide}
+
+The second approach assumes nothing about operators. Let a preparation $x$ be asked a question whose answers are mutually exclusive projections $\Pi_1,\dots,\Pi_m$ on single directions. The answer $i$ leaves $\Pi_ix$, a vector with one amplitude $a_i$, and the comparison of this vector with itself is $|a_i|^2$, the \emph{size} of the answer. We consider lists of amplitudes $a=(a_i)_{i\in I}$, with a finite index set $I$, for which $\sum_i|a_i|^2$ is not zero.
+
+\begin{assumption}[a rule for chances]\label{A2r}
+To every such list numbers $P_i(a)\ge0$ with $\sum_iP_i(a)=1$ are assigned.
+\end{assumption}
+\begin{assumption}[names]\label{A4}
+If the answers are given other names, or are put in another order, each keeps its chance.
+\end{assumption}
+\begin{assumption}[division]\label{A3}
+Let each answer $i$ be divided by a further question into pieces $k\in K_i$ with amplitudes $b_{ik}$, such that $\sum_k|b_{ik}|^2=|a_i|^2$ for every $i$. The set $K_i$ may have only one element, and it may be empty if $a_i=0$. If there are at most $M$ pieces altogether, then $P_i(a)=\sum_kP_{ik}(b)$.
+\end{assumption}
+
+The first of the three states that the chances depend on the amplitudes alone, the second that names have no influence. The third is the essential one. Let a photon be found on one of two paths, and let a beam splitter be placed in the second path, so that there are three detectors instead of two. The assumption states that the first detector responds as often as before, and that the two others together respond as often as the one that they replace. The number $M$ limits the size of the questions for which this is assumed.
+
+We do not assume that answers of equal size occur equally often. We assume no relation between the chances of answers of unequal size, and no continuity.
+
+\begin{theorem}[squares]\label{T6}
+Let Assumptions~\ref{A2r}--\ref{A3} hold for a number $M\ge3$, and let $a$ be a list of at most $M$ amplitudes. Then for every $i$
+\begin{equation}\label{eq:squares}
+P_i(a)=\frac{|a_i|^2}{\sum_j|a_j|^2}.
+\end{equation}
+Conversely, this rule satisfies the assumptions for every $M$.
+\end{theorem}
+\begin{proof}
+\emph{The chance of an answer depends only on its size and on the total.} Let $W=\sum_j|a_j|^2$ and $x=|a_i|^2$. Consider the list of two answers with the amplitudes $\sqrt x$ and $\sqrt{W-x}$. Divide the first into the single piece $a_i$, and the second into the amplitudes of all other answers. Up to names this gives the list $a$. By Assumptions~\ref{A4} and~\ref{A3}, $P_i(a)$ is the chance of the first of the two answers. For given $W$ we denote it by $f(x)$, with $0\le x\le W$.
+
+\emph{Sizes add.} For two answers of the sizes $z$ and $W-z$ we have $f(z)+f(W-z)=1$. For three answers of the sizes $x$, $y$ and $W-x-y$ we have $f(x)+f(y)+f(W-x-y)=1$. With $z=x+y$ we obtain $f(x+y)=f(x)+f(y)$ if $x+y\le W$ (Fig.~\ref{fig:division}(a)).
+
+\emph{Values.} Hence $f(\frac kNW)=\frac kN$ for whole numbers $0\le k\le N$. Since $f\ge0$, additivity also implies that $f$ does not decrease. If $x$ is between $\frac kNW$ and $\frac{k+1}NW$, both $f(x)$ and $x/W$ are between $\frac kN$ and $\frac{k+1}N$, so that they differ by at most $\frac1N$. This is true for every $N$, and therefore $f(x)=x/W$. The converse is immediate.
+\end{proof}
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{division.pdf}
+\caption{(a) The step from two answers to three in the proof of Theorem~\ref{T6}. The gray answer has the same chance in both questions, and in each the chances add to one. (b) A rule that is excluded. If all answers have equal chances, the chance of the gray answer changes from $\frac12$ to $\frac13$ when the other is divided.}\label{fig:division}
+\end{figure}
+
+Equation~\eqref{eq:squares} is Born's rule for questions of this kind. It follows from Assumptions~\ref{A2r}--\ref{A3}, which are put in here. Two and three answers are sufficient to determine the function $f$. No unlimited family of ever finer divisions is needed. To apply $f$ to a longer list, the assumption is needed for a division that ends in this list. If at most $M\ge3$ answers can be distinguished, \eqref{eq:squares} holds without error for every question with at most $M$ answers.
+
+That answers of equal size occur equally often is now a consequence. It permits a simple reading of the rule (Fig.~\ref{fig:pieces}). If one answer has the amplitude $2$ and another the amplitude $1$, the first can be divided into four pieces, each of which leaves as much as the second. All five occur equally often, and the first answer therefore occurs in four of five cases.
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{equal_pieces.pdf}
+\caption{Counting equal pieces for the amplitudes $2$ and $1$. Answer 1 is divided into four pieces, each of which leaves as much as answer 2. All five occur equally often, and answer 1 occurs with the chance $4/5$.}\label{fig:pieces}
+\end{figure}
+
+That the assumption on division is not empty is shown by the rule that gives all $n$ answers of a question the chance $1/n$. It satisfies the other two assumptions. If one of two answers is divided, however, the chance of the other falls from $\frac12$ to $\frac13$ (Fig.~\ref{fig:division}(b)). Divisions of the kind considered can be carried out with an auxiliary system, which is asked a further question after the first answer has been given. Every list of pieces with the required sum of squares can be obtained in this way (Proposition~C).
+
+\paragraph{Other arguments.} Deutsch \cite{Deutsch} derived the squares from assumptions on rational decisions. It was objected that assumptions about chances had been used without being named \cite{Barnum}. Zurek obtains equal chances for equal amplitudes from a symmetry of entangled states, and extends the result to all amplitudes by assuming that chances are continuous \cite{Zurek}. Paper~50 \cite{P50} uses one symmetry of its model: outcomes that leave the same state behind come equally often. In the present argument neither equal chances nor continuity are assumed. The cost is Assumption~\ref{A3}, which is made for unequal pieces as well. The first step of the proof shows what it contains, namely that the chance of an answer is the same whatever the other answers are. This is also the main premise of the theorems of Gleason and Busch. The second approach is therefore not free of a comparison between different questions. It assumes less than the first in one respect, since it refers only to sizes of amplitudes and not to sums of operators that do not commute.
+
+\section{Two systems}\label{sec:pair}
+
+\subsection{The algebra of a pair}
+
+\begin{condition}[pairs]\label{c6}
+Let two systems be parts of a third, the \emph{pair}, whose algebra $\mathcal P$ contains the algebras $\A_1$ and $\A_2$ of the parts, with the same identity and the same adjoint. Every operator of one part commutes with every operator of the other. The quarter turn of the first, that of the second and that of the pair are the same element $J$. Together $\A_1$ and $\A_2$ generate $\mathcal P$.
+\end{condition}
+
+That operators of different parts commute means that the order of what is done to the two parts has no consequence. That the quarter turn is shared means that a phase does not belong to one of the parts. A shift of the phase of the first system and the same shift of the second are one and the same change of the pair. The last sentence of the condition states that a pair has no operators except those that result from its parts.
+
+\begin{theorem}[the pair]\label{T7}
+Let Condition~\ref{c6} hold, and let the first system be full, so that $\A_1$ is the algebra of all complex $m\times m$ matrices.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal P$ is the algebra of $m\times m$ matrices with entries in $\A_2$. If the second system is full with $n\times n$ matrices, $\mathcal P$ is the algebra of all complex $mn\times mn$ matrices, and a product of operators of the parts is their tensor product.
+\item Let $p$ and $q$ be chances on the pair that satisfy Assumption~\ref{A1}. If $p(EF)=q(EF)$ for all answers $E$ of the first part and $F$ of the second, then $p=q$.
+\item Let $K_1,\dots,K_r\in\A_2$ with $\sum_kK_k^\dagger K_k=\1$. Then $\sum_kK_k^\dagger\,a\,K_k=a$ for every $a\in\A_1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Sketch of proof]
+(a) Let $e_{ij}\in\A_1$ be the matrix with a $1$ in row $i$ and column $j$ and zeros elsewhere. To a matrix $(b_{ij})$ with entries in $\A_2$ assign the operator $\sum_{ij}e_{ij}b_{ij}$. Since the $e_{ij}$ commute with the entries, products go over into products, and the entries can be recovered from the operator. The operators obtained in this way contain $\A_1$ and $\A_2$ and form an algebra, which by Condition~\ref{c6} is $\mathcal P$. (b) The products of operators of the parts span $\mathcal P$, and because of the shared quarter turn it is sufficient to know the chances of products of self-adjoint operators. (c) $K_k^\dagger aK_k=K_k^\dagger K_ka$. See Theorem~S7 of the supplement.
+\end{proof}
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{pair.pdf}
+\caption{Pairs of systems. (a) If the first system is full, an operator of the pair is a matrix whose entries $b_{ij}$ are operators of the second system (Theorem~\ref{T7}(a)). In the case shown both are full, with $m=2$ and $n=3$, and the operators of the pair are all $6\times6$ matrices. (b) Two coins that cannot both show tails. The pair has three sectors and not four.}\label{fig:pair}
+\end{figure}
+
+The tensor product is thus not a postulate of its own. It is the only possible algebra of a pair if one of the parts is a full system (Fig.~\ref{fig:pair}(a)). By (b) the joint chances of all pairs of questions, one on each part, determine the chances of every question on the pair. This is called local tomography, and it is an axiom in several of the works cited in Sec.~\ref{sec:intro}. Here it follows from the shared quarter turn. By (c) nothing that is done to one system changes the chance of an answer at the other, if no result is read. If one result is selected, the chances at the other system, among the cases with this result, are in general different.
+
+If neither system is full, Condition~\ref{c6} does not determine the pair. It remains open which sectors of the first system occur together with which sectors of the second. An example is a pair of coins that cannot both show tails (Fig.~\ref{fig:pair}(b)). Each coin has two sectors, and the pair has three. The algebra of the pair is the tensor product if and only if every sector of one system occurs together with every sector of the other (Proposition~D).
+
+\subsection{Correlations}\label{sec:bell}
+
+Let two parties each choose one of two questions with the answers $\pm1$. If all answers are read off one shared record, which the choices of the questions do not influence, a certain sum $S$ of four mean products lies between $-2$ and $2$. This is the theorem of Bell \cite{Bell} in the form of Clauser, Horne, Shimony and Holt \cite{CHSH}, and Paper~1 proves it from the notion of a record. For a pair in the sense of Condition~\ref{c6} let the questions be described by self-adjoint operators $a,a'\in\A_1$ and $b,b'\in\A_2$ whose squares are $\1$. For $S=ab+ab'+a'b-a'b'$ one finds by multiplication
+\begin{equation}\label{eq:S2}
+S^2=4\cdot\1-(aa'-a'a)(bb'-b'b)
+\end{equation}
+(Proposition~F). The identity is known from the work of Tsirelson \cite{Tsirelson} and Landau \cite{Landau}. If the two operators on one side commute, the mean value of $S$ is between $-2$ and $2$, as for a shared record. Otherwise the last term has at most the norm $4$, and the limit is $2\sqrt2$ (Fig.~\ref{fig:bell}). To exceed the limit of a shared record, operations must therefore fail to commute on both sides. In experiments the limit is exceeded \cite{Hensen}. The answers are thus not read off one such record. If the four mean products belong to one state of a pair as in Condition~\ref{c6}, with questions on its two parts, neither of the systems is a classical one.
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{correlations.pdf}
+\caption{The mean value of $S$ for a pair. With one shared record, or if the two operators on one side commute, it lies between $-2$ and $2$. Values between $2$ and $2\sqrt2$, or between $-2\sqrt2$ and $-2$, occur only if operations fail to commute on both sides.}\label{fig:bell}
+\end{figure}
+
+\subsection{Descriptions with real numbers}
+
+Without a shared quarter turn the conclusions of Theorem~\ref{T7} fail. If two systems are described by real $2\times2$ matrices and are combined by the real tensor product, there are two different states of the pair that no pair of questions on the parts distinguishes (Example~S9). Renou and others showed that a quantum theory with real numbers, combined in this way, can be tested in a network with independent sources \cite{Renou}. Experiments have been reported whose results speak against it \cite{Chen,Li}. They do not exclude every theory with real numbers. According to Hoffreumon and Woods \cite{HoffreumonWoods}, a real theory reproduces the correlations if the independence of the sources is required only for what is observed. The experiments therefore do not establish Condition~\ref{c4}. A real description in which all systems share one $J$ is not in question. By Theorem~\ref{T2} it is the complex one in another notation.
+
+\section{What can be done to a system}\label{sec:copy}
+
+Let a system be full, and let $\rho$ be its density matrix, with $n$ rows. A \emph{transformation}, which may include the reading of a result, changes $\rho$ into a positive matrix $\Phi(\rho)$ with $m$ rows, whose trace is the chance that the result occurs. If $\rho$ is prepared by choosing one of two density matrices at random, the outcome is to be the same as if the transformation were applied to each of them. $\Phi$ therefore extends to a complex-linear map of matrices.
+
+One would expect that every linear map that takes positive matrices to positive matrices describes something that can be done. This is not so. The transposition of matrices is such a map. If a system is prepared together with a copy in a suitable state and the transposition is applied to the system alone, a matrix with a negative eigenvalue results (Fig.~\ref{fig:copy}). Some question on the pair would then have a negative chance.
+
+\begin{condition}[copies]\label{c7}
+Let a second system with matrices of $n$ rows stand beside the first, and let nothing be done to it. The map that applies $\Phi$ to the first system and leaves the second unchanged takes positive matrices to positive matrices.
+\end{condition}
+
+\begin{theorem}[Choi, Kraus]\label{T8}
+A linear map $\Phi$ from the complex $n\times n$ to the complex $m\times m$ matrices satisfies Condition~\ref{c7} if and only if there are at most $nm$ matrices $K_z$ with
+\begin{equation}\label{eq:kraus}
+\Phi(X)=\sum_zK_zXK_z^*\qquad\text{for all }X .
+\end{equation}
+In this case $\Phi$ preserves the trace if and only if $\sum_zK_z^*K_z=\1$, and it does not increase the trace of any positive matrix if and only if $\sum_zK_z^*K_z\le\1$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{copy.pdf}
+\caption{Condition~\ref{c7}. (a) Applied to a system alone, the transposition takes positive matrices to positive matrices. (b) The system is prepared together with a copy as described by the vector $\omega=\sum_ku_k\otimes u_k$ with the standard basis $u_k$, and the transposition is applied to the system only. The result has the eigenvalues $1,1,1,-1$ and is not positive.}\label{fig:copy}
+\end{figure}
+
+The theorem is due to Choi \cite{Choi}, and operations of the form \eqref{eq:kraus} were introduced into physics by Kraus \cite{Kraus}. The supplement contains the proof (Theorem~S8). The condition alone does not limit the trace. Since the trace is a chance, the map for one result must not increase it, and the maps for a complete list of results must together preserve it. The theorem states which transformations are possible. It does not state that each of them can be carried out on a given system.
+
+\paragraph{The state after an answer.} Let the result $r$ be described by certain of the matrices $K_z$. It occurs with the chance $p_r=\sum_z\tr(K_z\rho K_z^*)$, and if it has occurred, the density matrix is $\rho_r=\frac1{p_r}\sum_zK_z\rho K_z^*$, both sums over the matrices that belong to $r$. This is the change of state that is often called collapse. Two statements can be made about it. First, different results are distinguished by a record, and a change that leaves a record cannot be undone as long as records persist (Paper~1, Theorem~S5). Second, if no result is read, nothing of the change is noticed at another system, by Theorem~\ref{T7}(c). Which of the results occurs in a single trial is not determined by anything in this paper.
+
+\section{A finite model}\label{sec:strips}
+
+\subsection{Pairs of bits}
+
+The conditions are consistent, and they do not require a system whose elements are vectors to begin with. The model of Paper~50 \cite{P50} shows this. A \emph{strip} is a pair of bits, and its \emph{step} is $t(p,q)=(1-q,p)$. It has one cycle of four states,
+\[
+(0,0)\to(1,0)\to(1,1)\to(0,1)\to(0,0),
+\]
+and two steps invert both bits (Fig.~\ref{fig:cycle}). A \emph{configuration} of $n$ strips is a setting of their $2n$ bits. A \emph{process} is a sequence of steps of single strips and of exchanges of two strips. The \emph{overlap} of two configurations is the number of bits in which they agree, less $n$. It is obtained by comparing bits and counting records. If each bit is written as $1$ or $-1$, a configuration $x$ becomes a vector $s_x\in\R^{2n}$, and the overlap of $x$ and $y$ is half the inner product of $s_x$ and $s_y$.
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{cycle.pdf}
+\caption{One strip through a full cycle, starting at $(1,1)$ (from Paper~50). The upper part shows the values of the two bits. The dial shows the number of steps taken, and each step corresponds to the multiplication by $i$. The last two rows give the number of records made in a comparison with $(1,1)$, and the overlap.}\label{fig:cycle}
+\end{figure}
+
+\begin{theorem}[the model]\label{T9}
+Let $V=\R^{2n}$ with the usual inner product, and identify it with $\C^n$ by $(\xi,\eta)\mapsto\xi+i\eta$ for the two entries of each strip. Let every two strips be exchangeable.
+\begin{enumerate}[label=(\alph*)]
+\item For every process $u$ there is a linear operator $D_u$ on $V$ such that the overlap of $e$ and $u(x)$ is $\frac12\ip{s_e}{D_us_x}$ for all configurations $e$ and $x$.
+\item The combinations of the $D_u$ with real coefficients are the operators given by all complex $n\times n$ matrices.
+\item The step of all strips together is given by $i\1$. With it as the quarter turn, Conditions~\ref{c1}--\ref{c4} hold.
+\item Chances that satisfy Assumption~\ref{A1} for the answers of this algebra are given by exactly one density matrix with $n$ rows.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Sketch of proof]
+The step takes the entries $(\xi,\eta)$ of a strip to $(-\eta,\xi)$, which is the multiplication of $\xi+i\eta$ by $i$. Steps of single strips and exchanges give the diagonal matrices with entries $\pm1,\pm i$ and the permutation matrices, and sums of products of these are all complex matrices. See Theorem~S9 of the supplement and Theorems~S7 and~S23 of the supplement to Paper~50.
+\end{proof}
+
+In this system the number $i$ is an operation on bits. Applied twice it inverts every bit, and applied four times it does nothing. The first four conditions hold exactly and for every $n$, although the model has only finitely many configurations. Condition~\ref{c4} is not an additional assumption here. It is satisfied because the step of all strips belongs to the processes.
+
+\subsection{What is carried out}
+
+The algebra of the model contains every effect. What the model supplies for an effect is a ratio of two counts, which we call its \emph{share}. A preparation is a list of configurations. An answer is realized by a list of processes, each of which is run on a copy of the strips. All results are then compared with one another bit by bit, and every agreement is a record. The share of an answer is its sum of overlaps, divided by the sum for all answers. That a share is a chance is not a property of the model. It follows from the assumptions of Sec.~\ref{sec:chance}, or from the symmetry that Paper~50 assumes.
+
+\begin{example}[nine and sixteen parts of twenty-five]\label{ex:345}
+Let a system of two strips be asked whether it is in the direction $(\frac35,\frac45)$ or in the direction $(-\frac45,\frac35)$. Prepare the two configurations in which the strips are $(1,1),(1,1)$ and $(1,0),(0,0)$. The sum of their values is $(2,0)$, a system that is entirely in the first strip. Each answer has a list of $14$ processes, which are combinations of two steps of one or of both strips and one exchange, or none of these. Applied to the two configurations a list gives $28$ results, which are compared in all $28^2=784$ pairs. The overlaps have the sum $72$ for the first answer and $128$ for the second. The shares are
+\[
+\tfrac{72}{200}=\tfrac9{25}\qquad\text{and}\qquad\tfrac{128}{200}=\tfrac{16}{25},
+\]
+the squares of $\frac35$ and $-\frac45$, without error. We have also obtained the two sums by carrying out all processes on bits in a computer program.
+\end{example}
+
+In general the shares are approximations, because the numbers of runs are whole numbers. The approximation can be made as close as desired. For every direction $(c,s)$ with $c,s\ge0$ and every whole number $D$ there is a question of the kind of Example~\ref{ex:345}, with lists of at most $4D^2$ processes, whose shares add to one exactly and differ from the chances by at most $1/D$, for every preparation (Proposition~E, Fig.~\ref{fig:whole}). For the direction in which both amplitudes are equal and $D=12$, for example, the direction $(119,120)/169$ is used. For the preparation of Example~\ref{ex:345} the share of the first answer is then $119^2/169^2=0.4958$ in place of $\frac12$. For a general measurement or transformation on $n$ strips, with an error $\delta$, the lists grow in proportion to $1/\delta$ and the number of copies in proportion to $1/\delta^2$. The bounds are given in the supplement.
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{whole_numbers.pdf}
+\caption{Directions that are obtained from whole numbers, for $D=2$, $4$ and $12$. The three circles have different radii only to separate the cases. Marked are the direction $(3,4)/5$ of Example~\ref{ex:345} and the direction $(119,120)/169$. The dashed line is the direction in which both amplitudes are equal.}\label{fig:whole}
+\end{figure}
+
+A pair of systems of $m$ and $n$ strips is realized by $mn$ strips, one for each pair. The processes of the parts then commute, and the steps of all strips of either part are the step of all strips of the whole. Condition~\ref{c6} is satisfied, with the shared quarter turn.
+
+\section{Discussion}\label{sec:open}
+
+\paragraph{What has been shown.} The paper is a conditional characterization. A real comparison, finiteness, adjoints and a quarter turn give complex matrix algebras, with sectors and in general not all matrices. A condition on answers makes the effects available. A condition on pairs gives the tensor product if one system is full, and a condition on copies gives the completely positive maps of a full system. Chances need assumptions in addition, and there are two sets of them.
+
+Three observations seem to us worth emphasizing. The complex numbers enter through one operator that commutes with all others and whose square is the inversion, and nothing else has to be assumed of it. That operations fail to commute is not required by the conditions but only permitted, and it alone separates quantum from classical systems in this setting. Finally, the squares follow from what happens if one of two answers is divided. Neither a continuous rule nor equal chances for equal amplitudes has to be assumed.
+
+\paragraph{What has not been shown.} The conditions are not derived. In particular we do not know why there should be a quarter turn that is common to all systems. Paper~50 discusses this for its model. Position, momentum and fields are not covered, since they require infinite dimension. Condition~\ref{c6} is stated for two parts of a whole, and it is not shown that all systems in nature are parts of one system in this way. Theorems~\ref{T5} and~\ref{T6} give chances. That one of the answers occurs, and which, is not a result of this paper. The budget and the least cost of Paper~1 have not been used, and a rule that selects among possible courses of events by their cost is not part of this paper.
+
+\paragraph{What could be tested.} The assumptions of Sec.~\ref{sec:divide} exclude chances that depend on amplitudes in any way other than \eqref{eq:squares}. Their empirical content can be stated as follows. A question with three answers that is asked at once has the same frequencies as one that is asked in two steps and leaves the same amplitudes. A test would compare the two arrangements. All trials would have to be counted, including those in which an answer is lost, because losses that are not the same for all answers would imitate a failure of the assumption. We do not claim that an experiment of this kind has been done. The search for interference of the third order with three paths \cite{Sinha} is related to it.
+
+\section*{Verification}
+Every numbered theorem, and every proposition of the supplement that is cited here, has a formal counterpart that has been stated and proved in the proof assistant Lean~4 (version 4.33.1) with the library Mathlib. The proofs use no axioms beyond the three that are standard in Lean. The supplement names the formal counterpart of each result and prints the formal statements of the main theorems. A formal proof establishes that a conclusion follows from the stated definitions, and not that the definitions are appropriate to their physical interpretation.
+
+\section*{Data availability}
+The Lean source files are published with the Technical Supplement, \href{https://doi.org/10.5281/zenodo.19908706}{doi:10.5281/zenodo.19908706}.
+
+\section*{Use of artificial intelligence}
+The conceptual framework, the questions and the interpretations are due to the author, who is responsible for the content. The Lean code, the proofs and the greater part of the text were produced by the language models Claude (Anthropic) and Codex (OpenAI) under the author's direction, in several sessions with separate tasks. The work has not yet been reviewed by an outside expert.
+
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{P1} E.~S.~Brooke, \emph{The Enforceability of Distinction}, APF Paper~1, version~6.4, 2026. \href{https://doi.org/10.5281/zenodo.18439200}{doi:10.5281/zenodo.18439200}. Technical Supplement, version~10.8. \href{https://doi.org/10.5281/zenodo.19714957}{doi:10.5281/zenodo.19714957}
+\bibitem{P50} E.~S.~Brooke, \emph{A Finite Foundation for Quantum Mechanics from Bits and Records}, APF Paper~50, version~1.0, 2026. \href{https://doi.org/10.5281/zenodo.25728551}{doi:10.5281/zenodo.25728551}
+\bibitem{P13} E.~S.~Brooke, \emph{The Minimal Admissibility Core}, APF Paper~13, version~10.0, 2026. \href{https://doi.org/10.5281/zenodo.18361446}{doi:10.5281/zenodo.18361446}. Technical Supplement, version~10.3. \href{https://doi.org/10.5281/zenodo.24732702}{doi:10.5281/zenodo.24732702}
+\bibitem{Hardy} L.~Hardy, Quantum theory from five reasonable axioms, 2001. \href{https://arxiv.org/abs/quant-ph/0101012}{arXiv:quant-ph/0101012}
+\bibitem{CDP} G.~Chiribella, G.~M.~D'Ariano, P.~Perinotti, Informational derivation of quantum theory, \emph{Physical Review A} \textbf{84} (2011), 012311. \href{https://doi.org/10.1103/PhysRevA.84.012311}{doi:10.1103/PhysRevA.84.012311}
+\bibitem{MM} L.~Masanes, M.~P.~M\"uller, A derivation of quantum theory from physical requirements, \emph{New Journal of Physics} \textbf{13} (2011), 063001. \href{https://doi.org/10.1088/1367-2630/13/6/063001}{doi:10.1088/1367-2630/13/6/063001}
+\bibitem{CBH} R.~Clifton, J.~Bub, H.~Halvorson, Characterizing quantum theory in terms of information-theoretic constraints, \emph{Foundations of Physics} \textbf{33} (2003), 1561--1591. \href{https://doi.org/10.1023/A:1026056716397}{doi:10.1023/A:1026056716397}
+\bibitem{Stueckelberg} E.~C.~G.~Stueckelberg, Quantum theory in real Hilbert space, \emph{Helvetica Physica Acta} \textbf{33} (1960), 727--752. \href{https://doi.org/10.5169/seals-113093}{doi:10.5169/seals-113093}
+\bibitem{Moretti} V.~Moretti, M.~Oppio, Quantum theory in real Hilbert space: How the complex Hilbert space structure emerges from Poincar\'e symmetry, \emph{Reviews in Mathematical Physics} \textbf{29} (2017), 1750021. \href{https://doi.org/10.1142/S0129055X17500210}{doi:10.1142/S0129055X17500210}
+\bibitem{BarnumWilce} H.~Barnum, A.~Wilce, Local tomography and the Jordan structure of quantum theory, \emph{Foundations of Physics} \textbf{44} (2014), 192--212. \href{https://doi.org/10.1007/s10701-014-9777-1}{doi:10.1007/s10701-014-9777-1}
+\bibitem{Gleason} A.~M.~Gleason, Measures on the closed subspaces of a Hilbert space, \emph{Journal of Mathematics and Mechanics} \textbf{6} (1957), 885--893. \href{https://doi.org/10.1512/iumj.1957.6.56050}{doi:10.1512/iumj.1957.6.56050}
+\bibitem{Busch} P.~Busch, Quantum states and generalized observables: a simple proof of Gleason's theorem, \emph{Physical Review Letters} \textbf{91} (2003), 120403. \href{https://doi.org/10.1103/PhysRevLett.91.120403}{doi:10.1103/PhysRevLett.91.120403}
+\bibitem{Caves} C.~M.~Caves, C.~A.~Fuchs, K.~K.~Manne, J.~M.~Renes, Gleason-type derivations of the quantum probability rule for generalized measurements, \emph{Foundations of Physics} \textbf{34} (2004), 193--209. \href{https://doi.org/10.1023/B:FOOP.0000019581.00318.a5}{doi:10.1023/B:FOOP.0000019581.00318.a5}
+\bibitem{Choi} M.-D.~Choi, Completely positive linear maps on complex matrices, \emph{Linear Algebra and its Applications} \textbf{10} (1975), 285--290. \href{https://doi.org/10.1016/0024-3795(75)90075-0}{doi:10.1016/0024-3795(75)90075-0}
+\bibitem{Kraus} K.~Kraus, General state changes in quantum theory, \emph{Annals of Physics} \textbf{64} (1971), 311--335. \href{https://doi.org/10.1016/0003-4916(71)90108-4}{doi:10.1016/0003-4916(71)90108-4}
+\bibitem{Deutsch} D.~Deutsch, Quantum theory of probability and decisions, \emph{Proceedings of the Royal Society A} \textbf{455} (1999), 3129--3137. \href{https://doi.org/10.1098/rspa.1999.0443}{doi:10.1098/rspa.1999.0443}
+\bibitem{S5} E.~S.~Brooke, \emph{Quantum Structure in Finite Systems. Technical Supplement}, version~8.6, 2026. \href{https://doi.org/10.5281/zenodo.19908706}{doi:10.5281/zenodo.19908706}
+\bibitem{Wedderburn} J.~H.~M.~Wedderburn, On hypercomplex numbers, \emph{Proceedings of the London Mathematical Society} \textbf{s2-6} (1908), 77--118. \href{https://doi.org/10.1112/plms/s2-6.1.77}{doi:10.1112/plms/s2-6.1.77}
+\bibitem{Barnum} H.~Barnum, C.~M.~Caves, J.~Finkelstein, C.~A.~Fuchs, R.~Schack, Quantum probability from decision theory?, \emph{Proceedings of the Royal Society A} \textbf{456} (2000), 1175--1182. \href{https://doi.org/10.1098/rspa.2000.0557}{doi:10.1098/rspa.2000.0557}
+\bibitem{Zurek} W.~H.~Zurek, Probabilities from entanglement, Born's rule $p_k=|\psi_k|^2$ from envariance, \emph{Physical Review A} \textbf{71} (2005), 052105. \href{https://doi.org/10.1103/PhysRevA.71.052105}{doi:10.1103/PhysRevA.71.052105}
+\bibitem{Bell} J.~S.~Bell, On the Einstein Podolsky Rosen paradox, \emph{Physics Physique Fizika} \textbf{1} (1964), 195--200. \href{https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195}{doi:10.1103/PhysicsPhysiqueFizika.1.195}
+\bibitem{CHSH} J.~F.~Clauser, M.~A.~Horne, A.~Shimony, R.~A.~Holt, Proposed experiment to test local hidden-variable theories, \emph{Physical Review Letters} \textbf{23} (1969), 880--884. \href{https://doi.org/10.1103/PhysRevLett.23.880}{doi:10.1103/PhysRevLett.23.880}
+\bibitem{Tsirelson} B.~S.~Cirel'son (Tsirelson), Quantum generalizations of Bell's inequality, \emph{Letters in Mathematical Physics} \textbf{4} (1980), 93--100. \href{https://doi.org/10.1007/BF00417500}{doi:10.1007/BF00417500}
+\bibitem{Landau} L.~J.~Landau, On the violation of Bell's inequality in quantum theory, \emph{Physics Letters A} \textbf{120} (1987), 54--56. \href{https://doi.org/10.1016/0375-9601(87)90075-2}{doi:10.1016/0375-9601(87)90075-2}
+\bibitem{Hensen} B.~Hensen \emph{et al.}, Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres, \emph{Nature} \textbf{526} (2015), 682--686. \href{https://doi.org/10.1038/nature15759}{doi:10.1038/nature15759}
+\bibitem{Renou} M.-O.~Renou \emph{et al.}, Quantum theory based on real numbers can be experimentally falsified, \emph{Nature} \textbf{600} (2021), 625--629. \href{https://doi.org/10.1038/s41586-021-04160-4}{doi:10.1038/s41586-021-04160-4}
+\bibitem{Chen} M.-C.~Chen \emph{et al.}, Ruling out real-valued standard formalism of quantum theory, \emph{Physical Review Letters} \textbf{128} (2022), 040403. \href{https://doi.org/10.1103/PhysRevLett.128.040403}{doi:10.1103/PhysRevLett.128.040403}
+\bibitem{Li} Z.-D.~Li \emph{et al.}, Testing real quantum theory in an optical quantum network, \emph{Physical Review Letters} \textbf{128} (2022), 040402. \href{https://doi.org/10.1103/PhysRevLett.128.040402}{doi:10.1103/PhysRevLett.128.040402}
+\bibitem{HoffreumonWoods} T.~Hoffreumon, M.~P.~Woods, Quantum theory based on real numbers cannot be experimentally falsified, 2026. \href{https://arxiv.org/abs/2603.19208}{arXiv:2603.19208}
+\bibitem{Sinha} U.~Sinha, C.~Couteau, T.~Jennewein, R.~Laflamme, G.~Weihs, Ruling out multi-order interference in quantum mechanics, \emph{Science} \textbf{329} (2010), 418--421. \href{https://doi.org/10.1126/science.1190545}{doi:10.1126/science.1190545}
+\end{thebibliography}
+\end{document}
