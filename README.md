@@ -31,7 +31,7 @@ Conditions 1 to 4 characterize the algebras of complex matrices that contain *i*
 How often an answer occurs is not determined by these conditions. The paper gives two sets of assumptions for it.
 
 - **Additive chances.** If the chances of the answers add, they are given by exactly one density matrix.
-- **Division of answers.** Let the chances depend on the amplitudes alone, let the names of the answers have no influence, and let a further question about one answer leave the chances of all others as they were. Then the chances are the squares of the amplitudes, which is Born's rule. Three answers are sufficient for the proof. Neither a continuous rule nor equal chances for equal amplitudes are assumed. That equal amplitudes have equal chances is a consequence.
+- **Division of answers.** Let the chances depend on the amplitudes alone, let the names of the answers have no influence, and let a further question about one answer leave the chances of all others as they were. Then the chances are in proportion to the squared magnitudes of the amplitudes, which is Born's rule. Three answers are sufficient for the proof. Neither a continuous rule nor equal chances for equal amplitudes are assumed. That equal amplitudes have equal chances is a consequence.
 
 ![An answer of amplitude 2 is divided into four pieces of amplitude 1](figures/equal_pieces.png)
 
